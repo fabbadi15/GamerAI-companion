@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GamerAI Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Press+Start+2P&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+      html, body {
+        font-family: 'Roboto', sans-serif;
+      }
+      .font-orbitron {
+        font-family: 'Orbitron', sans-serif;
+      }
+      .font-press-start {
+        font-family: 'Press Start 2P', cursive;
+      }
+      
+      /* --- "Digital Boot Sequence" Intro Animation Styles --- */
+      .intro-container {
+        /* This handles the final fade out before the component is unmounted */
+        animation: fade-out-intro 0.5s 5s ease-in forwards;
+      }
+      @keyframes fade-out-intro {
+        from { opacity: 1; }
+        to { opacity: 0; pointer-events: none; }
+      }
+
+      .intro-boot-sequence {
+        font-family: 'Press Start 2P', cursive;
+        color: #06b6d4; /* cyan-500 */
+        text-shadow: 0 0 5px #06b6d4, 0 0 10px #06b6d4;
+        animation: glitch-and-fade 0.8s 3.5s ease-in-out forwards;
+      }
+
+      @keyframes glitch-and-fade {
+        0% { transform: translate(0,0) scale(1); opacity: 1; filter: hue-rotate(0deg); }
+        10% { transform: translate(-2px, 2px); }
+        20% { transform: translate(2px, -2px); opacity: 0.8; }
+        30% { transform: translate(-2px, -2px); filter: hue-rotate(45deg); }
+        40% { transform: translate(2px, 2px); opacity: 1; }
+        50% { transform: translate(0,0); opacity: 0.5; filter: hue-rotate(0deg); }
+        100% { transform: scale(1.5); opacity: 0; filter: blur(5px) hue-rotate(90deg); }
+      }
+
+      .boot-line {
+        display: inline-block;
+        white-space: nowrap;
+        overflow: hidden;
+        border-right: 2px solid #06b6d4;
+        opacity: 0;
+        animation: typing 1s steps(40, end) forwards, blink-caret .75s step-end infinite;
+      }
+      
+      .boot-line-1 {
+        width: 19ch;
+        animation-duration: 0.8s, 0.75s;
+        animation-delay: 0.5s;
+      }
+      .boot-line-2 {
+        width: 31ch;
+        animation-duration: 1s, 0.75s;
+        animation-delay: 1.5s;
+      }
+      .boot-line-3 {
+        width: 27ch;
+        animation-duration: 0.8s, 0.75s;
+        animation-delay: 2.7s;
+      }
+
+      @keyframes typing {
+        from { width: 0; opacity: 1; }
+        99.9% { border-right-color: #06b6d4; }
+        to { width: 100%; border-right-color: transparent; }
+      }
+      @keyframes blink-caret {
+        from, to { border-color: transparent }
+        50% { border-color: #06b6d4; }
+      }
+
+      /* Final Logo and Title Container */
+      .intro-final-form {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        opacity: 0;
+        transform: scale(1.2);
+        filter: blur(8px);
+        animation: focus-in 1.5s 3.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+      }
+
+      @keyframes focus-in {
+        to {
+          opacity: 1;
+          transform: scale(1);
+          filter: blur(0);
+        }
+      }
+
+      .intro-final-form svg {
+        animation: final-glow 2s 4.5s ease-in-out infinite alternate;
+      }
+
+      @keyframes final-glow {
+        from { filter: drop-shadow(0 0 15px #06b6d4); }
+        to { filter: drop-shadow(0 0 25px #a855f7); }
+      }
+
+      .intro-final-form h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.25rem;
+        font-weight: bold;
+        color: white;
+        letter-spacing: 0.1em;
+        text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #a855f7, 0 0 30px #a855f7;
+      }
+      
+      .bg-grid-pattern {
+        background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+
+      /* --- Loading Indicator Animation --- */
+      .animate-fade-in-fast {
+        animation: fade-in-fast 0.5s ease-in-out;
+      }
+      
+      @keyframes fade-in-fast {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .loading-avatar {
+        animation: pulse-glow 2.5s ease-in-out infinite;
+      }
+
+      @keyframes pulse-glow {
+        0%, 100% {
+          box-shadow: 0 0 3px rgba(6, 182, 212, 0.4), 0 0 5px rgba(6, 182, 212, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 10px rgba(6, 182, 212, 0.6), 0 0 15px rgba(6, 182, 212, 0.5);
+        }
+      }
+
+      .loading-bubble::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: #06b6d4; /* cyan-500 */
+        filter: blur(1px);
+        box-shadow: 0 0 5px #06b6d4, 0 0 10px #06b6d4;
+        animation: scanner-sweep 1.5s ease-in-out infinite alternate;
+      }
+
+      @keyframes scanner-sweep {
+        from { top: 0; }
+        to { top: calc(100% - 2px); }
+      }
+
+      /* Blinking cursor for streaming response */
+      @keyframes blink {
+        50% { opacity: 0; }
+      }
+      .blinking-cursor {
+        display: inline-block;
+        width: 3px;
+        height: 1.1em;
+        background-color: #c084fc; /* purple-400 */
+        animation: blink 1s step-end infinite;
+        vertical-align: bottom;
+        margin-left: 2px;
+      }
+      
+      .blinking-cursor-glitched {
+        background-color: #f87171; /* red-400 */
+      }
+
+      /* --- Easter Egg --- */
+      .easter-egg-bubble {
+        border: 1px solid #22d3ee80; /* cyan-400 with opacity */
+        box-shadow: 0 0 15px rgba(34, 211, 238, 0.3), inset 0 0 5px rgba(34, 211, 238, 0.2);
+      }
+      
+      .glitch-pending {
+        animation: glitch-color 5s infinite linear;
+      }
+      
+      .glitch-intense {
+        animation: glitch-color 5s infinite linear, subtle-shake 1s infinite linear;
+      }
+
+      .glitch-intense::before,
+      .glitch-intense::after {
+          content: '';
+          position: fixed;
+          left: 0;
+          right: 0;
+          background: red;
+          height: 1px;
+          z-index: 1000;
+          opacity: 0.1;
+          animation: glitch-line 7s infinite cubic-bezier(.25,.46,.45,.94);
+          pointer-events: none; /* Make sure they don't block clicks */
+      }
+      .glitch-intense::after {
+          animation-delay: -3.5s;
+          background: cyan;
+      }
+      
+      .glitch-text {
+        animation: glitch-text-anim 1.5s infinite linear alternate-reverse;
+      }
+      
+      .glitch-button {
+         animation: glitch-text-anim-subtle 2.5s infinite linear alternate-reverse;
+      }
+      
+      .glitch-button-no {
+         animation: glitch-skew 1s infinite linear alternate-reverse;
+      }
+
+      .glitch-button:hover {
+        animation: glitch-shake-intense 0.3s infinite linear, glitch-text-anim-subtle 2.5s infinite linear alternate-reverse;
+      }
+
+      .glitch-button-no:hover {
+        animation: glitch-shake-intense 0.3s infinite linear;
+      }
+
+      .easter-egg-confirmed {
+        background-color: #3f0000 !important;
+        background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), repeating-linear-gradient(0deg, rgba(255,0,0,0.2), rgba(255,0,0,0.2) 1px, transparent 1px, transparent 3px);
+      }
+
+      @keyframes subtle-shake {
+        0%, 100% { transform: translate(0, 0); }
+        10%, 30%, 50%, 70%, 90% { transform: translate(-0.5px, 0.5px); }
+        20%, 40%, 60%, 80% { transform: translate(0.5px, -0.5px); }
+      }
+      
+      @keyframes glitch-line {
+          0% { top: 5%; } 10% { top: 15%; } 20% { top: 10%; } 30% { top: 30%; } 40% { top: 25%; }
+          50% { top: 50%; } 60% { top: 60%; } 70% { top: 55%; } 80% { top: 80%; } 90% { top: 95%; }
+          100% { top: 100%; }
+      }
+
+      @keyframes glitch-shake {
+        0%, 100% { transform: translate(0, 0); }
+        10% { transform: translate(-1px, 1px); }
+        20% { transform: translate(1px, -1px); }
+        30% { transform: translate(-1px, -1px); }
+        40% { transform: translate(1px, 1px); }
+        50% { transform: translate(-2px, 1px); }
+        60% { transform: translate(1px, -2px); }
+        70% { transform: translate(-1px, 2px); }
+        80% { transform: translate(2px, -1px); }
+        90% { transform: translate(-2px, -2px); }
+      }
+
+      @keyframes glitch-shake-intense {
+        0%, 100% { transform: translate(0, 0) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+        10% { transform: translate(-3px, 3px) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+        20% { transform: translate(3px, -3px) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+        30% { transform: translate(-3px, -3px) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+        40% { transform: translate(3px, 3px) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+        50% { transform: translate(-4px, 3px) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+        60% { transform: translate(3px, -4px) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+        70% { transform: translate(-3px, 4px) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+        80% { transform: translate(4px, -3px) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+        90% { transform: translate(-4px, -4px) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+      }
+      
+      @keyframes glitch-skew {
+          0% { transform: skew(0deg) translate(0,0) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+          25% { transform: skew(3deg) translate(-5px, 0) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+          50% { transform: skew(0deg) translate(0,0) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+          75% { transform: skew(-3deg) translate(5px, 0) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+          100% { transform: skew(0deg) translate(0,0) scale(var(--tw-scale-x, 1), var(--tw-scale-y, 1)); }
+      }
+      
+      @keyframes glitch-text-anim {
+        0% { text-shadow: 1.5px 0 0 #a855f7, -1.5px 0 0 #39ff14; opacity: 1; }
+        25% { text-shadow: 2px 0 0 #a855f7, -2px 0 0 #39ff14; opacity: 0.8; }
+        50% { text-shadow: -2.5px 0 0 #a855f7, 2.5px 0 0 #39ff14; opacity: 1; }
+        75% { text-shadow: 1px 0 0 #a855f7, -1px 0 0 #39ff14; opacity: 0.8; }
+        100% { text-shadow: -1.5px 0 0 #a855f7, 1.5px 0 0 #39ff14; opacity: 1; }
+      }
+
+      @keyframes glitch-text-anim-subtle {
+        0%, 100% { text-shadow: 0.5px 0 0 #a855f7, -0.5px 0 0 #39ff14; opacity: 1; }
+        50% { text-shadow: -0.5px 0 0 #a855f7, 0.5px 0 0 #39ff14; opacity: 0.95; }
+      }
+      
+      @keyframes glitch-color {
+        0% { filter: hue-rotate(0deg); }
+        10% { filter: hue-rotate(0deg); }
+        15% { filter: hue-rotate(20deg) saturate(2); }
+        20% { filter: hue-rotate(0deg); }
+        80% { filter: hue-rotate(0deg); }
+        90% { filter: hue-rotate(-10deg); }
+        100% { filter: hue-rotate(0deg); }
+      }
+
+      /* --- Diagram Styles --- */
+      .mermaid-diagram-container svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      /* --- Sidebar Scrollbar --- */
+      .sidebar-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+      .sidebar-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .sidebar-scroll::-webkit-scrollbar-thumb {
+        background: #374151; /* gray-700 */
+        border-radius: 3px;
+      }
+      .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+        background: #4b5563; /* gray-600 */
+      }
+
+      /* --- Text Truncation for Search Results --- */
+      .line-clamp-2 {
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+      }
+
+      /* Tailwind CSS JIT Plugin */
+      @keyframes animate-in {
+        from {
+          opacity: 0;
+          transform: var(--tw-animate-translate) scale(var(--tw-animate-scale, .95));
+        }
+        to {
+          opacity: 1;
+          transform: translate(0,0) scale(1);
+        }
+      }
+      .animate-in {
+        --tw-animate-translate: 0;
+        animation: animate-in 0.2s ease-out;
+      }
+      .fade-in {
+        --tw-animate-translate: 0;
+      }
+      .slide-in-from-top-2 {
+        --tw-animate-translate: 0 -0.5rem;
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-gray-800">
+    <div id="root"></div>
+    <script defer src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

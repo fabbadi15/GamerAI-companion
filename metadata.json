@@ -1,0 +1,7 @@
+{
+  "name": "GamerAI Companion",
+  "description": "An AI-powered gaming friend designed to provide tips, strategies, and encouragement for all your favorite games. Chat with GamerAI to get unstuck, discover new tactics, or just talk about gaming!",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
